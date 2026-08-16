@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Tạo tài khoản ExpiryCheck để lưu và quản lý hạn sử dụng sản phẩm."
+    />
+    <meta name="theme-color" content="#0f8f83" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="icon" href="assets/images/ExpiryCheck.jpg" />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <title>Đăng ký ExpiryCheck</title>
+    <link rel="stylesheet" href="assets/css/dangky.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body class="login-body">
+    <main class="login-box" aria-labelledby="registerTitle">
+      <div class="login-logo">
+        <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+        <h2>ExpiryCheck</h2>
+      </div>
+
+      <h3 id="registerTitle" data-i18n="register_title">
+        Đăng Ký Tài Khoản
+      </h3>
+      <p class="local-profile-note" data-i18n="auth_local_note">
+        Hồ sơ và dữ liệu chỉ được lưu trên trình duyệt của thiết bị này.
+      </p>
+      <form id="registerForm">
+        <div class="input">
+          <i class="fa-solid fa-id-card" aria-hidden="true"></i>
+          <input
+            type="text"
+            id="fullName"
+            name="name"
+            placeholder="Họ và tên"
+            autocomplete="name"
+            minlength="2"
+            maxlength="80"
+            aria-label="Họ và tên"
+            aria-describedby="errorMsg"
+            required
+            autofocus
+            data-i18n-placeholder="register_fullname_ph"
+          />
+        </div>
+        <div class="input">
+          <i class="fa-solid fa-user" aria-hidden="true"></i>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Tên đăng nhập"
+            autocomplete="username"
+            autocapitalize="none"
+            spellcheck="false"
+            minlength="3"
+            maxlength="32"
+            pattern="[^\s&lt;&gt;&quot;']+"
+            aria-label="Tên đăng nhập"
+            aria-describedby="errorMsg"
+            required
+            data-i18n-placeholder="register_username_ph"
+          />
+        </div>
+        <div class="input">
+          <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Email"
+            autocomplete="email"
+            inputmode="email"
+            maxlength="254"
+            aria-label="Email"
+            aria-describedby="errorMsg"
+            required
+            data-i18n-placeholder="register_email_ph"
+          />
+        </div>
+        <div class="input">
+          <i class="fa-solid fa-lock" aria-hidden="true"></i>
+          <input
+            type="password"
+            id="password"
+            name="new-password"
+            placeholder="Mật khẩu"
+            autocomplete="new-password"
+            minlength="8"
+            maxlength="128"
+            aria-label="Mật khẩu mới, từ 8 đến 128 ký tự"
+            aria-describedby="errorMsg"
+            required
+            data-i18n-placeholder="register_password_ph"
+          />
+        </div>
+        <div class="input">
+          <i class="fa-solid fa-lock" aria-hidden="true"></i>
+          <input
+            type="password"
+            id="confirmPassword"
+            name="confirm-password"
+            placeholder="Nhập lại mật khẩu"
+            autocomplete="new-password"
+            minlength="8"
+            maxlength="128"
+            aria-label="Nhập lại mật khẩu"
+            aria-describedby="errorMsg"
+            required
+            data-i18n-placeholder="register_confirm_password_ph"
+          />
+        </div>
+
+        <p
+          class="error-msg"
+          id="errorMsg"
+          role="alert"
+          aria-live="polite"
+        ></p>
+        <button
+          type="submit"
+          id="registerSubmit"
+          data-i18n="register_submit_btn"
+        >
+          Đăng ký
+        </button>
+        <p>
+          <span data-i18n="register_has_account">Đã có tài khoản</span>
+          <a
+            href="dangnhap.html"
+            id="loginLink"
+            data-i18n="register_login_link"
+            >Đăng nhập</a
+          >
+        </p>
+      </form>
+    </main>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/theme.js"></script>
+    <script>
+      (function () {
+        const allowedNextPages = new Set([
+          "index.html",
+          "kiemtrahsd.html",
+          "tinhnang.html",
+          "huongdan.html",
+          "gioithieu.html",
+          "hotro.html",
+          "caidat.html",
+        ]);
+        const requestedNext = new URLSearchParams(window.location.search).get(
+          "next",
+        );
+        const nextPage = allowedNextPages.has(requestedNext)
+          ? requestedNext
+          : "index.html";
+
+        const loginLink = document.getElementById("loginLink");
+        if (loginLink && nextPage !== "index.html") {
+          loginLink.href =
+            "dangnhap.html?next=" + encodeURIComponent(nextPage);
+        }
+
+        const form = document.getElementById("registerForm");
+        const fields = Array.from(form.querySelectorAll("input"));
+        const fullNameInput = document.getElementById("fullName");
+        const usernameInput = document.getElementById("username");
+        const emailInput = document.getElementById("email");
+        const passwordInput = document.getElementById("password");
+        const confirmPasswordInput = document.getElementById("confirmPassword");
+        const errorEl = document.getElementById("errorMsg");
+        const submitButton = document.getElementById("registerSubmit");
+
+        function clearError() {
+          errorEl.textContent = "";
+          fields.forEach((field) => field.removeAttribute("aria-invalid"));
+          confirmPasswordInput.setCustomValidity("");
+        }
+
+        function showError(message, field) {
+          errorEl.textContent = message;
+          if (field) {
+            field.setAttribute("aria-invalid", "true");
+            field.focus();
+          }
+        }
+
+        form.addEventListener("input", clearError);
+        form.addEventListener("submit", async function (event) {
+          event.preventDefault();
+          clearError();
+
+          const fullName = fullNameInput.value.trim();
+          const username = usernameInput.value.trim();
+          const email = emailInput.value.trim();
+          const password = passwordInput.value;
+          const confirmPassword = confirmPasswordInput.value;
+
+          if (password !== confirmPassword) {
+            confirmPasswordInput.setCustomValidity(
+              "Mật khẩu xác nhận không khớp.",
+            );
+            showError("Mật khẩu xác nhận không khớp.", confirmPasswordInput);
+            confirmPasswordInput.reportValidity();
+            return;
+          }
+
+          submitButton.disabled = true;
+          submitButton.setAttribute("aria-busy", "true");
+          try {
+            const result = await registerUser(
+              fullName,
+              username,
+              email,
+              password,
+            );
+            if (!result.success) {
+              showError(result.message);
+              return;
+            }
+            window.location.replace(nextPage);
+          } catch (error) {
+            console.error("Không thể đăng ký:", error);
+            showError("Đã xảy ra lỗi. Vui lòng thử lại.");
+          } finally {
+            submitButton.disabled = false;
+            submitButton.setAttribute("aria-busy", "false");
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
